@@ -6,6 +6,9 @@ import { analyzeReport } from "@/services/ai/reportAnalyzer";
 import { createSeverityAlert } from "@/services/database/alerts";
 import { getReport, setReportStatus } from "@/services/database/reports";
 import { createTimelineEvent } from "@/services/database/timeline";
+
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
  const auth = await requireAuthenticatedUser(request, "/api/reports/[id]/analyze"); if ("error" in auth) return auth.error;
  try { const { id } = await params; const report = await getReport(auth.supabase, auth.user.id, z.string().uuid().parse(id)); if (!report) return apiError("Report not found.", "REPORT_NOT_FOUND", 404, "/api/reports/[id]/analyze");

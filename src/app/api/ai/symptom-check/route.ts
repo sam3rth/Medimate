@@ -4,6 +4,8 @@ import { apiError } from "@/lib/api/responses";
 import { requireAuthenticatedUser } from "@/lib/api/auth";
 import { evaluateSymptoms } from "@/services/ai/symptomEvaluator";
 
+export const dynamic = "force-dynamic";
+
 const requestSchema = z.object({
   symptoms: z.string().min(3)
 });
