@@ -15,3 +15,7 @@ pnpm-debug.log*
 
 tsconfig.tsbuildinfo
 .vercel/
+.tmp-docx-render/
+docs/word/qa_*/
+~$*
+docs/~$*
