@@ -4,6 +4,8 @@ import { setAuthCookies } from "@/lib/auth/session";
 import { signupSchema } from "@/lib/validators/auth";
 import { createSupabaseRouteClient } from "@/lib/supabase/server";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   const path = "/api/auth/signup";
 
@@ -37,8 +39,19 @@ export async function POST(request: Request) {
 
     return data.session ? setAuthCookies(response, data.session) : response;
   } catch (error) {
+    console.error("Signup API Failure:", error);
     if (error instanceof z.ZodError) {
       return apiError("Invalid request payload.", "VALIDATION_ERROR", 400, path);
+    }
+
+    const errorMsg = error instanceof Error ? error.message : String(error);
+    if (errorMsg.includes("fetch failed") || errorMsg.includes("ENOTFOUND")) {
+      return apiError(
+        "Unable to reach Supabase authentication server. Please check your Vercel Environment Variables (NEXT_PUBLIC_SUPABASE_URL).",
+        "SUPABASE_CONNECTION_ERROR",
+        500,
+        path
+      );
     }
 
     return apiError("Unable to sign up safely.", "SIGNUP_FAILED", 500, path);
